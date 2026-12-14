@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>e-Eats | UTHM Campus Food Ordering</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">e</span>e-Eats</div>
+  <nav class="nav">
+    <button class="active" data-page="home">Menu</button>
+    <button data-page="orders">My Orders</button>
+    <button data-page="cart" class="cart-pill">Cart (<span id="cartCount">0</span>)</button>
+    <button data-page="dashboard">Role Dashboard</button>
+  </nav>
+  <select class="role-select" id="roleSelect" aria-label="Select user role" hidden>
+    <option value="customer">Customer</option><option value="vendor">Vendor</option><option value="runner">Campus Runner</option><option value="admin">Administrator</option>
+  </select>
+  <div id="accountBar" class="account-bar" hidden><button type="button" class="secondary" id="profileButton">My profile</button><button type="button" class="secondary" id="logoutButton">Log out</button></div>
+</header>
+<section id="authScreen" class="auth-screen"><div class="auth-card"><div class="auth-logo" aria-label="e-Eats"><span class="auth-brand" aria-hidden="true">e</span><span aria-hidden="true">-Eats</span></div><p class="auth-kicker">UTHM CAMPUS FOOD</p><h1>Welcome to e-Eats</h1><p class="muted">Sign in to order, prepare or deliver meals.</p><div class="auth-tabs"><button type="button" class="auth-tab active" id="loginTab">Sign in</button><button type="button" class="auth-tab" id="registerTab">Create account</button></div><form id="authForm"><div class="field" id="authNameField" hidden><label for="authName">Full name</label><input id="authName" autocomplete="name" maxlength="100"></div><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="username" required></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="4" required></div><p id="authError" class="auth-error" role="alert"></p><button class="primary full" id="authSubmit" type="submit">Sign in</button></form><details class="demo-accounts"><summary>Vendor / Runner / Admin <span>Demo accounts</span></summary><p class="demo-intro">Choose an account to fill in the sign-in form.</p><div class="demo-account"><div><strong>Vendor</strong><small>vendor@eeats.demo</small></div><button type="button" class="demo-use" data-demo-email="vendor@eeats.demo">Use</button></div><div class="demo-account"><div><strong>Runner</strong><small>runner@eeats.demo</small></div><button type="button" class="demo-use" data-demo-email="runner@eeats.demo">Use</button></div><div class="demo-account"><div><strong>Administrator</strong><small>admin@eeats.demo</small></div><button type="button" class="demo-use" data-demo-email="admin@eeats.demo">Use</button></div><p class="demo-password">Password for each account <strong>1234</strong></p></details></div></section>
+<main class="container">
+<section id="home" class="page active">
+  <div class="hero"><div><h1>Good food, less waiting.</h1><p>Order your favourite meals from UTHM cafeterias. Choose a pickup time or request a campus runner to deliver your food.</p><div style="margin-top:20px"><button class="primary" onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'})">Explore Menu</button></div></div><div class="hero-bubble">🍱</div></div>
+  <div class="section-head" id="menuSection"><div><h2>Explore our menu</h2><div class="muted" style="margin-top:5px">Fresh choices from campus cafeterias</div></div><input class="search" id="searchInput" placeholder="Search food or drink..."></div>
+  <div class="chips" id="categoryChips"></div><div class="grid" id="menuGrid"></div>
+</section>
+<section id="detail" class="page">
+  <button class="secondary" onclick="showPage('home')">← Back to menu</button>
+  <div class="panel" style="margin-top:16px"><div class="detail-layout"><div><img id="detailImage" alt="Selected food"></div><div><div class="muted" id="detailCategory"></div><h2 id="detailName"></h2><div class="price" id="detailPrice" style="font-size:22px"></div><p class="muted" id="detailDescription"></p><div class="meta"><span id="detailAvailability"></span><span>Nutrition estimate per serving</span></div>
+  <div class="field"><label>Quantity</label><div class="qty"><button onclick="changeDetailQty(-1)">−</button><strong id="detailQty">1</strong><button onclick="changeDetailQty(1)">+</button></div></div>
+  <div class="field"><label for="detailCafe">Choose cafeteria</label><select id="detailCafe"><option value="">Select cafeteria</option><option>Cafe G3</option><option>Cafe Tun Fatimah</option><option>Cafe HEP</option><option>Cafe TSN</option><option>Cafe TDI</option></select></div>
+  <div class="nutrition"><strong>Nutrition Calculator</strong><div class="muted" style="font-size:12px;margin:4px 0 10px">Estimated total for selected quantity</div><div class="nutrition-grid"><div><strong id="nCal">0</strong><small>kcal</small></div><div><strong id="nProtein">0g</strong><small>Protein</small></div><div><strong id="nCarbs">0g</strong><small>Carbs</small></div><div><strong id="nFat">0g</strong><small>Fat</small></div></div></div>
+  <div class="field"><label for="customNote">Meal customization / notes (optional)</label><input id="customNote" placeholder="e.g. less spicy, no onions"></div>
+  <button class="primary full" id="addToCartBtn">Add to Cart</button>
+  </div></div></div>
+</section>
+<section id="cart" class="page">
+  <div class="section-head"><div><h2>Your Cart</h2><div class="muted">Review your selected items before checkout.</div></div></div>
+  <div id="cartContent"></div>
+</section>
+<section id="checkout" class="page">
+  <button class="secondary" onclick="showPage('cart')">← Back to cart</button><div class="section-head"><div><h2>Checkout</h2><div class="muted">Confirm order details and payment.</div></div></div>
+  <div class="two-col"><div class="panel">
+    <h3>Fulfilment method</h3>
+    <label class="choice"><input type="radio" name="fulfilment" value="Pickup" checked onchange="toggleFulfilment()"><span><b>Self Pickup</b><br><small class="muted">Collect your order at the selected cafeteria.</small></span></label>
+    <label class="choice"><input type="radio" name="fulfilment" value="Delivery" onchange="toggleFulfilment()"><span><b>Campus Runner Delivery</b><br><small class="muted">A campus runner will collect and deliver your order.</small></span></label>
+    <div id="pickupFields"><div class="field"><label for="pickupTime">Available pickup time slot</label><select id="pickupTime"><option value="">Choose a time slot</option><option>12:00 PM – 12:15 PM</option><option>12:15 PM – 12:30 PM</option><option>12:30 PM – 12:45 PM</option><option>1:00 PM – 1:15 PM</option><option>1:15 PM – 1:30 PM</option><option>2:00 PM – 2:15 PM</option><option>2:15 PM – 2:30 PM</option><option>3:00 PM – 3:15 PM</option></select></div></div>
+    <div id="deliveryFields" class="hidden"><div class="field"><strong>Pin your delivery point</strong><p>Drag to explore campus. Scroll or pinch to zoom. Tap or click to pin your delivery point.</p>
+<label for="mapView">Map view</label><select id="mapView" onchange="drawDropMap()"><option value="satellite">Satellite</option><option value="terrain">Terrain</option></select><div id="dropMap" style="height:300px;position:relative;overflow:hidden;background:#e4ece8;cursor:grab;touch-action:none;user-select:none" aria-label="Campus delivery map">
+<div id="dropTiles" style="position:absolute;inset:0;pointer-events:none"></div><span id="dropMarker" hidden style="position:absolute;transform:translate(-50%,-100%);font-size:28px;line-height:1;pointer-events:none">📍</span>
+<a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener" style="position:absolute;bottom:0;right:0;background:white;font-size:11px">Map © Esri and contributors</a></div>
+
+<small id="tileMessage" role="status"></small><label for="deliveryLocation">Pinned coordinates (latitude, longitude)</label><input id="deliveryLocation" placeholder="Tap the map or enter coordinates" onchange="applyCoordinates()"><span id="pinFeedback" role="status"></span></div>
+<div class="field"><label for="deliveryDetails">Delivery instructions (optional)</label><input id="deliveryDetails" placeholder="e.g. Meet at the library entrance"></div><div class="notice">GPS tracking shown in this prototype is a demonstration only. Live GPS requires device permission and a connected backend.</div></div>
+    <h3 style="margin-top:24px">Payment method</h3>
+    <label class="choice"><input type="radio" name="payment" value="FPX" checked><span><b>FPX Online Banking</b><br><small class="muted">Pay through online banking.</small></span></label>
+    <label class="choice"><input type="radio" name="payment" value="e-Wallet"><span><b>e-Wallet</b><br><small class="muted">Use your supported e-wallet.</small></span></label>
+    <label class="choice"><input type="radio" name="payment" value="Campus Credit"><span><b>Campus Credit</b><br><small class="muted">Pay using campus credit.</small></span></label>
+    <button class="primary full" style="margin-top:18px" onclick="placeOrder()">Confirm & Place Order</button>
+  </div><div class="panel"><h3>Order Summary</h3><div id="checkoutSummary"></div><div class="notice">Demo payment: no real payment or bank transaction will be made.</div></div></div>
+</section>
+<section id="orders" class="page"><div class="section-head"><div><h2>My Orders</h2><div class="muted">Track current orders and view your order history.</div></div></div><div id="ordersContent"></div></section>
+<section id="tracking" class="page"><button class="secondary" onclick="showPage('orders')">← Back to orders</button><div class="section-head"><div><h2>Order Tracking</h2><div class="muted" id="trackingOrderId"></div></div></div><div class="panel"><div class="status-track" id="trackingSteps"></div><div id="runnerTracking"></div></div></section>
+<section id="dashboard" class="page">
+ <div class="section-head"><div><h2 id="dashboardTitle">Role Dashboard</h2></div></div>
+ <div id="customerDash" class="role-panel"><div class="stats"><div class="stat"><strong id="customerOrders">0</strong><small>Total orders</small></div><div class="stat"><strong id="customerSpent">RM0.00</strong><small>Total spending</small></div><div class="stat"><strong id="customerCart">0</strong><small>Items in cart</small></div></div><div class="panel"><h3>Customer functions</h3><p class="muted">Browse menu, check availability, customize meals, calculate nutrition, choose pickup or delivery, make payment, track orders and submit ratings.</p><button class="primary" onclick="showPage('home')">Browse menu</button></div></div>
+ <div id="vendorDash" class="role-panel hidden"><div class="stats"><div class="stat"><strong id="vendorOrders">0</strong><small>Incoming orders</small></div><div class="stat"><strong>Menu</strong><small>Manage items</small></div><div class="stat"><strong>Stock</strong><small>Availability</small></div></div><div class="panel"><h3>Vendor order management</h3><div id="vendorOrderList"></div><h3 style="margin-top:25px">Menu availability</h3><div id="vendorMenuList"></div></div></div>
+ <div id="runnerDash" class="role-panel hidden"><div class="panel"><h3>Available delivery requests</h3><p class="muted">Accept a delivery task, collect the order and update delivery progress.</p><div id="runnerTaskList"></div></div></div>
+ <div id="adminDash" class="role-panel hidden"><div class="stats"><div class="stat"><strong id="adminUsers">4</strong><small>User roles</small></div><div class="stat"><strong id="adminOrders">0</strong><small>Orders</small></div><div class="stat"><strong>Active</strong><small>System status</small></div></div><div class="panel"><h3>System activity</h3><p class="muted">Administrator overview of users, orders and system activities.</p><div id="adminOrderList"></div></div></div>
+</section>
+</main>
+<div class="footer">e-Eats · UTHM Campus Food Ordering & Pre-Order System · Prototype demonstration</div>
+<div class="toast" id="toast"></div>
+<script defer src="app.js"></script>
+<script defer src="map.js"></script><script defer src="roles.js"></script><script defer src="auth.js"></script><dialog id="foodDialog" class="food-dialog" aria-labelledby="foodDialogTitle"><form id="foodForm"><div class="dialog-head"><div><span class="dialog-eyebrow">VENDOR MENU</span><h2 id="foodDialogTitle">Add menu item</h2><p class="muted">Update the details customers see on your menu.</p></div><button type="button" class="dialog-close" aria-label="Close" onclick="document.getElementById('foodDialog').close()">×</button></div><input type="hidden" name="foodId"><div class="form-grid"><div class="field wide"><label>Food name</label><input name="name" required maxlength="100" placeholder="e.g. Chicken rice"></div><div class="field"><label>Category</label><input name="category" required maxlength="50" placeholder="e.g. Meals"></div><div class="field"><label>Price (RM)</label><input name="price" type="number" min="0" step="0.01" required></div><div class="field"><label>Stock quantity</label><input name="stock" type="number" min="0" step="1" required></div><div class="field"><label>Image URL (optional)</label><input name="img" type="url" placeholder="https://..."></div><div class="field wide"><label>Description</label><textarea name="desc" rows="2" placeholder="Tell customers about this item"></textarea></div></div><div class="nutrition-editor"><h3>Nutrition per serving</h3><p class="muted">Enter the estimated values shown to customers.</p><div class="form-grid nutrition-fields"><div class="field"><label>Calories (kcal)</label><input name="cal" type="number" min="0" step="any" required></div><div class="field"><label>Protein (g)</label><input name="protein" type="number" min="0" step="any" required></div><div class="field"><label>Carbs (g)</label><input name="carbs" type="number" min="0" step="any" required></div><div class="field"><label>Fat (g)</label><input name="fat" type="number" min="0" step="any" required></div></div></div><label class="availability-choice"><input type="checkbox" name="available"> Available for customers to order</label><div class="dialog-actions"><button type="button" class="secondary" onclick="document.getElementById('foodDialog').close()">Cancel</button><button type="submit" class="primary">Save menu item</button></div></form></dialog>
+<dialog id="profileDialog" class="food-dialog" aria-labelledby="profileTitle"><form id="profileForm"><div class="dialog-head"><h2 id="profileTitle">My profile</h2><button type="button" class="dialog-close" id="profileClose" aria-label="Close">×</button></div><div class="field"><label for="profileName">Full name</label><input id="profileName" required maxlength="100"></div><div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" required></div><p id="profileError" class="auth-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="primary">Save profile</button></div></form></dialog>
+<dialog id="receiptDialog" class="food-dialog" aria-labelledby="receiptTitle"><div class="dialog-head"><div><span class="dialog-eyebrow">E-EATS ORDER</span><h2 id="receiptTitle">Order receipt</h2></div><button type="button" class="dialog-close" onclick="document.getElementById('receiptDialog').close()" aria-label="Close">×</button></div><div id="receiptContent"></div><div class="dialog-actions"><button type="button" class="secondary" onclick="document.getElementById('receiptDialog').close()">Close</button><button type="button" class="primary" onclick="printReceipt()">Print receipt</button></div></dialog>
+<dialog id="accountDialog" class="food-dialog" aria-labelledby="accountTitle"><form id="accountForm"><div class="dialog-head"><div><span class="dialog-eyebrow">ADMINISTRATION</span><h2 id="accountTitle">Add account</h2></div><button type="button" class="dialog-close" onclick="document.getElementById('accountDialog').close()" aria-label="Close">×</button></div><div class="field"><label for="accountName">Full name</label><input id="accountName" maxlength="100" required></div><div class="field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required></div><div class="field"><label for="accountRole">Role</label><select id="accountRole"><option value="customer">Customer</option><option value="vendor">Vendor</option><option value="runner">Runner</option><option value="admin">Administrator</option></select></div><div class="field"><label for="accountPassword">Initial password</label><input id="accountPassword" type="password" minlength="8" required></div><p id="accountError" class="auth-error" role="alert"></p><div class="dialog-actions"><button class="primary" type="submit">Create account</button></div></form></dialog>
+</body>
+</html>
+
+
+
+
+
+
