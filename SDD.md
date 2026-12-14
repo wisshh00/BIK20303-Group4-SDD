@@ -8,13 +8,22 @@
 
 \### 9.1 Process Design Language (PDL)
 
+Module: Delivery Runner — Accept Delivery (PDL)
 
+PROCEDURE AcceptDelivery(orderID)
 
-This section describes the logic of the main e-Eats modules using
+    INPUT: orderID
+    OUTPUT: Confirmation message OR error message
 
-structured pseudocode. Each group member will add their assigned
+    IF runner is available THEN
+        assignedOrderID <- orderID
+        availabilityStatus <- "Busy"
+        RETURN "Delivery accepted"
+    ELSE
+        RETURN "Runner is not available"
+    END IF
 
-module on a personal Git branch.
+END PROCEDURE
 
 
 
