@@ -77,6 +77,38 @@ PROCEDURE CalculateNutrition(menuID, quantity)
 
     RETURN totalCalories, totalProtein, totalCarbohydrates, totalFat
 END PROCEDURE
+
+### MODULE : Place Order
+BEGIN
+    DISPLAY available food menus
+    SELECT cafeteria
+    SELECT food item
+    INPUT quantity
+
+    CALCULATE total price
+    CALCULATE nutritional values
+    ADD food item to cart
+
+    DISPLAY cart details
+    SELECT pickup or delivery
+
+    IF delivery is selected THEN
+        INPUT delivery destination
+        ADD delivery fee to total price
+    ELSE
+        SELECT pickup time
+    END IF
+
+    SELECT payment method
+    PROCESS payment
+
+    IF payment successful THEN
+        SAVE order details
+        DISPLAY order confirmation
+    ELSE
+        DISPLAY payment failed message
+    END IF
+END
 <!-- Add each remaining member's PDL module here, before Section 9.2. -->
 
 ### 9.2 Design Document Structure
