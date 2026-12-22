@@ -4,7 +4,9 @@
 
 ### 9.1 Process Design Language (PDL)
 
-Module: Delivery Runner — Accept Delivery (PDL)
+This section describes the logic of individual e-Eats modules using pseudocode. Each module identifies its inputs, the decisions it makes, and the result it returns.
+
+#### Module: Delivery Runner — Accept Delivery (PDL)
 
 ```text
 PROCEDURE AcceptDelivery(orderID)
@@ -21,31 +23,8 @@ PROCEDURE AcceptDelivery(orderID)
 END PROCEDURE
 ```
 
-### 9.2 Design Document Structure
+#### Module: User Login (PDL)
 
-The e-Eats software design is documented using different views of
-
-the system. These views help explain the system's structure,
-
-components, data, and interactions.
-
-The existing project report is available in the `archive` folder.
-
-
-### 9.3 Design Document Process
-
-This document is maintained as living documentation using Git and
-
-GitHub. Group members make changes on separate branches and submit
-
-pull requests for peer review.
-
-
-The group uses pull requests to review proposed changes before
-
-merging them into the main branch.
-
-### Module: User Login (PDL)
 ```text
 PROCEDURE AuthenticateUser(email, password)
     INPUT: email (String), password (String)
@@ -74,3 +53,28 @@ PROCEDURE AuthenticateUser(email, password)
     userSession <- CreateUserSession(userRecord.userID, userRecord.userRole)
     RETURN "Login successful", userSession
 END PROCEDURE
+```
+
+<!-- Add each remaining member's PDL module here, before Section 9.2. -->
+
+### 9.2 Design Document Structure
+
+The [e-Eats project report](./archive/report_softwaredesign_gp4-281-29.pdf) contains the full system design. The table below shows where to find each part.
+
+| Report section | What it covers |
+| --- | --- |
+| 1. Introduction | The purpose and scope of e-Eats for UTHM cafeterias. |
+| 2. System Overview | How customers, vendors, campus runners, and administrators use the system. |
+| 3. System Architecture | The system layers, functional packages, and relationships between components. |
+| 4. Data Design | The data used by the system and the definitions in the data dictionary. |
+| 5. Component Design | The logic and pseudocode for individual components. |
+| 6. Human Interface Design | The user screens and the actions available on each screen. |
+| 7. Requirements Matrix | How the design addresses the project requirements. |
+
+### 9.3 Design Document Process
+
+The group maintains `SDD.md` on GitHub. Each member starts from the latest version of `main`, creates a personal branch, and adds their module under Section 9.1. They then commit the change, push their branch, and open a pull request.
+
+A teammate reviews the pseudocode before it is merged into `main`. The reviewer checks whether the inputs and outputs are clear and whether each decision leads to the expected result.
+
+For the [Accept Delivery module](https://github.com/wisshh00/BIK20303-Group4-SDD/pull/1), Izzati reviewed Darwish’s pseudocode. For the [User Login module](https://github.com/wisshh00/BIK20303-Group4-SDD/pull/2), Darwish reviewed Izzati’s pseudocode. Both pull requests were approved and merged.
