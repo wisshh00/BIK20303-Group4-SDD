@@ -45,3 +45,32 @@ The group uses pull requests to review proposed changes before
 
 merging them into the main branch.
 
+### Module: User Login (PDL)
+```text
+PROCEDURE AuthenticateUser(email, password)
+    INPUT: email (String), password (String)
+    OUTPUT: userSession (userRole) OR ErrorMessage
+
+    IF email IS EMPTY OR password IS EMPTY THEN
+        RETURN "Error: Email and password are required"
+    END IF
+
+    normalizedEmail <- ToLowerCase(Trim(email))
+    userRecord <- QueryUserByEmail(normalizedEmail)
+
+    IF userRecord DOES NOT EXIST THEN
+        RETURN "Error: Incorrect email or password"
+    END IF
+
+    computedHash <- ComputePBKDF2Hash(password, userRecord.salt)
+    IF computedHash != userRecord.hash THEN
+        RETURN "Error: Incorrect email or password"
+    END IF
+
+    IF userRecord.disabled IS TRUE THEN
+        RETURN "Error: This account is inactive. Please contact the administrator"
+    END IF
+
+    userSession <- CreateUserSession(userRecord.userID, userRecord.userRole)
+    RETURN "Login successful", userSession
+END PROCEDURE
