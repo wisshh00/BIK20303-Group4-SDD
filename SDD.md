@@ -54,8 +54,10 @@ PROCEDURE AuthenticateUser(email, password)
     RETURN "Login successful", userSession
 END PROCEDURE
 ```
+
 #### Module: Nutritional Information — Calculate Nutrition (PDL)
 
+```text
 PROCEDURE CalculateNutrition(menuID, quantity)
     INPUT: menuID, quantity
     OUTPUT: Total calories, protein, carbohydrates and fat OR error message
@@ -77,9 +79,15 @@ PROCEDURE CalculateNutrition(menuID, quantity)
 
     RETURN totalCalories, totalProtein, totalCarbohydrates, totalFat
 END PROCEDURE
+```
 
-### MODULE : Place Order
-BEGIN
+#### Module: Place Order (PDL)
+
+```text
+PROCEDURE PlaceOrder()
+    INPUT: Customer selections for the order, fulfilment and payment
+    OUTPUT: Order confirmation OR payment failure message
+
     DISPLAY available food menus
     SELECT cafeteria
     SELECT food item
@@ -102,14 +110,14 @@ BEGIN
     SELECT payment method
     PROCESS payment
 
-    IF payment successful THEN
+    IF payment is successful THEN
         SAVE order details
-        DISPLAY order confirmation
+        RETURN order confirmation
     ELSE
-        DISPLAY payment failed message
+        RETURN "Payment failed"
     END IF
-END
-<!-- Add each remaining member's PDL module here, before Section 9.2. -->
+END PROCEDURE
+```
 
 ### 9.2 Design Document Structure
 
