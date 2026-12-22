@@ -22,3 +22,10 @@
 - **Section 5 — Component Design:** Prepared Section 5.0 by developing pseudocode for the main system classes, including `DeliveryRunner`, `MenuItem`, `NutritionalInfo`, `Order`, `OrderItem`, `Payment`, and `User`. Defined the functions and processes of each class to describe how the system components perform their respective tasks.
 
 - **SDD Documentation:** Contributed to the overall SDD by preparing and organizing the content for Sections 4.0 and 5.0, including data design explanations, the ERD, and component pseudocode.
+
+
+### Summary of Sulwan's Contribution 
+
+- **Section 6 — Human Interface Design: Documented the user interface, screen objects, and user interactions for the e-Eats system.
+- **Section 7 — Requirements Matrix: Developed the requirements matrix mapping functional requirements to their respective system components.
+- Interactive Prototype Development: Developed the e-Eats prototype using HTML, CSS, and JavaScript, including food menus, cafeteria selection, ordering, and pickup or delivery options.
