@@ -54,7 +54,29 @@ PROCEDURE AuthenticateUser(email, password)
     RETURN "Login successful", userSession
 END PROCEDURE
 ```
+#### Module: Nutritional Information — Calculate Nutrition (PDL)
 
+PROCEDURE CalculateNutrition(menuID, quantity)
+    INPUT: menuID, quantity
+    OUTPUT: Total calories, protein, carbohydrates and fat OR error message
+
+    IF quantity <= 0 THEN
+        RETURN "Error: Quantity must be greater than zero"
+    END IF
+
+    nutritionInfo <- QueryNutritionByMenuID(menuID)
+
+    IF nutritionInfo DOES NOT EXIST THEN
+        RETURN "Error: Nutritional information not found"
+    END IF
+
+    totalCalories <- nutritionInfo.calories * quantity
+    totalProtein <- nutritionInfo.protein * quantity
+    totalCarbohydrates <- nutritionInfo.carbohydrates * quantity
+    totalFat <- nutritionInfo.fat * quantity
+
+    RETURN totalCalories, totalProtein, totalCarbohydrates, totalFat
+END PROCEDURE
 <!-- Add each remaining member's PDL module here, before Section 9.2. -->
 
 ### 9.2 Design Document Structure
